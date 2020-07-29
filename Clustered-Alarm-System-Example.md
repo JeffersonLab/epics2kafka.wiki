@@ -1,4 +1,4 @@
-The alarm system example cluster creates 10 containers and demonstrates a multi-node cluster.
+The alarm system example cluster creates 12 containers and demonstrates a multi-node cluster.
 
 ## Docker Compose
 1. Navigate to the cluster example directory:

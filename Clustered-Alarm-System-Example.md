@@ -35,4 +35,7 @@ Wait for them to come up!
 docker exec -it connect-1 bash
 /scripts/show-status.sh
 ```
-**Note**: There are other scripts in the _/scripts_ directory that you may want to experiment with.
+**Note**: There are other scripts in the _/scripts_ directory that you may want to experiment with.  You may want to experiment with fail-over as well; for example:
+```
+docker-compose stop connect-2
+```

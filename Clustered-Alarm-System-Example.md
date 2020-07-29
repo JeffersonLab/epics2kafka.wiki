@@ -6,13 +6,13 @@ The alarm system example cluster creates 12 containers and demonstrates a multi-
 cd examples/cluster
 ```
 
-2. Launch Zookeeper "ensemble":
+2. Launch Zookeeper "ensemble" (3):
 ```
 docker-compose -f zookeeper.yml up
 ```
 Wait for them to come up!
 
-3. Launch Kafka nodes:
+3. Launch Kafka nodes (3):
 ```
 docker-compose -f kafka.yml up
 ```
@@ -23,7 +23,7 @@ Wait for them to come up!
 docker-compose -f alarm.yml up
 ```
 Wait for them to come up!
-5. Launch connect nodes:
+5. Launch connect nodes (3):
 ```
 docker-compose -f connect.yml up
 ```

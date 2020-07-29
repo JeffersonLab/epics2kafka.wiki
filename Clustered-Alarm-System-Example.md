@@ -39,4 +39,4 @@ docker exec -it connect-1 bash
 ```
 docker stop connect-3
 ```
-The _show-status.sh_ script should show that task assigned to connect-3 (via IP address) is now in state _UNASSIGNED_.  After the delay specified by  _scheduled.rebalance.max.delay.ms_ has elapsed (default 5 minutes) the task should be re-assigned and in state _RUNNING_, though on a different connect server. 
+The _show-status.sh_ script should show that task assigned to connect-3 (via IP address) is now in state _UNASSIGNED_.  After the delay specified by  _scheduled.rebalance.max.delay.ms_ has elapsed (default 5 minutes) the task should be re-assigned and in state _RUNNING_, though on a different connect server.  If connect-3 happened to be the connector leader, it will have been moved to a new connect server as well.

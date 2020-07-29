@@ -35,4 +35,4 @@ Wait for them to come up!
 docker exec -it connect-1 bash
 /scripts/show-status.sh
 ```
-**Note**: There are other scripts in /scripts that you may want to experiment with.
+**Note**: There are other scripts in the _/scripts_ directory that you may want to experiment with.

@@ -1,0 +1,35 @@
+The alarm system example cluster creates 10 containers and demonstrates a multi-node cluster.
+
+## Docker Compose
+1. Navigate to the cluster example directory:
+```
+cd examples/cluster
+```
+
+2. Launch Zookeeper "ensemble":
+```
+docker-compose -f zookeeper.yml up
+```
+Wait for them to come up!
+
+3. Launch Kafka nodes:
+```
+docker-compose -f kafka.yml up
+```
+Wait for them to come up!
+
+4. Launch alarm/support nodes:
+```
+docker-compose -f alarm.yml up
+```
+Wait for them to come up!
+5. Launch connect nodes:
+```
+docker-compose -f connect.yml up
+```
+6. Check connect status:
+```
+docker exec -it connect-1 bash
+/scripts/show-status.sh
+```
+**Note**: There are other scripts in /scripts that you may want to experiment with.

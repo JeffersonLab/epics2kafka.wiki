@@ -23,10 +23,13 @@ Wait for them to come up!
 docker-compose -f alarm.yml up
 ```
 Wait for them to come up!
+
 5. Launch connect nodes (3):
 ```
 docker-compose -f connect.yml up
 ```
+Wait for them to come up!
+
 6. Check connect status:
 ```
 docker exec -it connect-1 bash

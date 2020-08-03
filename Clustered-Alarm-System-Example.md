@@ -1,4 +1,4 @@
-The alarm system example cluster creates 12 containers and demonstrates a multi-node cluster.
+Extend the [Kafka Alarm System](https://github.com/JeffersonLab/kafka-alarm-system) with EPICS alarms in a fault-tolerant and scalable cluster of 12 containers.
 
 ## Docker Compose
 1. Navigate to the cluster example directory:

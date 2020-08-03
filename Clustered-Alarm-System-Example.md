@@ -1,4 +1,6 @@
-Extend the [Kafka Alarm System](https://github.com/JeffersonLab/kafka-alarm-system) with EPICS alarms in a fault-tolerant and scalable cluster of 12 containers.
+Extend the [Kafka Alarm System](https://github.com/JeffersonLab/kafka-alarm-system) with EPICS alarms in a cluster of 12 containers.
+
+**Note**: This example uses a single node with docker-compose.   For true fault-tolerance and scalability you'll need to deploy the containers across multiple nodes using a container orchestration tool such as [Docker Swarm](https://docs.docker.com/engine/swarm/) or [Kubernetes](https://kubernetes.io/).
 
 ## Docker Compose
 1. Navigate to the cluster example directory:

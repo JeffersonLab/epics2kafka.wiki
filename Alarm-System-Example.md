@@ -14,4 +14,4 @@ docker exec softioc caput channel1 1
 
 **Note**: We need to setup [Single Message Transforms](https://www.confluent.io/blog/kafka-connect-single-message-transformation-tutorial-with-examples/) to convert the messages from epics2kafka into the format required by the alarm system.   It's on my TODO list...
 
-**Note**: We need to setup a Kafka Streams service that feeds the "epics-channels" topic by filtering the "alarms" topic for messages with field "producer" = "DirectCAAlarm"
+**Note**: We need to setup a Kafka Streams service that feeds the "epics-channels" topic by filtering the "registered-alarms" topic for messages with field "producer" = "DirectCAAlarm"

@@ -15,7 +15,7 @@ docker exec softioc caput channel1 1
 
 ## Message Formatting
 The format of messages from _epics2kafka_ and the _kafka-alarm-system_ are very different.  To reconcile the differences Kafka provides several strategies:
-   1. Connect converters
+   1. Connect converters (only converts between message packaging such as AVRO, ProtocolBuffers, or JSON - does not modify fields)
    1. Connect [Single Message Transforms](https://www.confluent.io/blog/kafka-connect-single-message-transformation-tutorial-with-examples/)
    1. Kafka [Streams](https://kafka.apache.org/documentation/streams/)
    1. Confluent ksqldb (built on Streams)

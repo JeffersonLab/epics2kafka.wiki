@@ -18,7 +18,8 @@ The format of messages from _epics2kafka_ and the _kafka-alarm-system_ are very 
    1. Connect converters
    1. Connect [Single Message Transforms](https://www.confluent.io/blog/kafka-connect-single-message-transformation-tutorial-with-examples/)
    1. Kafka Streams
-   1. Kafka ksqldb (built on Streams)
+   1. Confluent ksqldb (built on Streams)
+   1. Any other stream processing server (Apache confusingly has at least 6: Flink, Spark, Storm, Heron, Samza, and NiFi)
 
 We use Connect converters in the [configuration](https://github.com/JeffersonLab/epics2kafka/blob/master/examples/connect-config/distributed-alarms/ca-source.json) to ensure the messages are in AVRO format as the kafka-alarm-system requires.  An initial attempt using Transforms was made to drop unnecessary fields, and replace others.  However, it turns out Transforms aren't flexible enough as they can't handle AVRO unions or enums, which the _kafka-alarm-system_ schema includes.
 

@@ -23,6 +23,6 @@ The format of messages from _epics2kafka_ and the _kafka-alarm-system_ are very 
 
 We use Connect converters in the [configuration](https://github.com/JeffersonLab/epics2kafka/blob/master/examples/connect-config/distributed-alarms/ca-source.json) to ensure the messages are serialized with AVRO as the kafka-alarm-system requires.  We use a custom Transform to convert epics2kafka messages into kafka-alarm-system structure (and also provide hints to the AVRO converter about the priority enum).
 
-**Note**: The _alarmTest_ gradle task pulls in a [jtransforms](https://github.com/JeffersonLab/jtransforms), custom transform jar.
+**Note**: The _alarmTest_ gradle task pulls in [jtransforms](https://github.com/JeffersonLab/jtransforms), a custom transform jar.
 
 **Note**: We need to setup a Kafka Streams service that feeds the "epics-channels" topic by filtering the "registered-alarms" topic for messages with field "producer" = "DirectCAAlarm"

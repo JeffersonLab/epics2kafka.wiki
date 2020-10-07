@@ -25,4 +25,4 @@ We use Connect converters in the [configuration](https://github.com/JeffersonLab
 
 **Note**: The _alarmTest_ gradle task pulls in [jtransforms](https://github.com/JeffersonLab/jtransforms), a custom transform jar.
 
-**Note**: We need to setup a Kafka Streams service that feeds the "epics-channels" topic by filtering the "registered-alarms" topic for messages with field "producer" = "DirectCAAlarm"
+**Note**: We need to setup a Kafka Streams service that feeds the "epics-channels" topic by filtering the "registered-alarms" topic for messages with field "producer" = "DirectCAAlarm".   Confluent ksqldb might have been a good option if it supported unions, which the registered-alarms topic requires, but ksqldb [does not](https://github.com/confluentinc/ksql/issues/1910).

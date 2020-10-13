@@ -69,6 +69,13 @@ docker stack deploy -c connect.yml alarms
 Wait for them to come up!
 
 ## Check connect status:
+
+**Note**:  If you used swarm then the container names are conveniently scrambled and obfuscated.   You'll have to look them up with:
+```
+docker container ls
+```
+Further, the _docker service ls_ command shows different names, which aren't container names.  Despite _docker-compose exec_ docs saying it works with service names, it really only works with container names.
+
 ```
 docker exec -it connect-1 bash
 /scripts/show-status.sh

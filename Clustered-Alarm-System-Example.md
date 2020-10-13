@@ -1,41 +1,68 @@
 Extend the [Kafka Alarm System](https://github.com/JeffersonLab/kafka-alarm-system) with EPICS alarms in a cluster of 12 containers.
 
-**Note**: This example uses a single node with docker-compose.   For true fault-tolerance and scalability you'll need to deploy the containers across multiple nodes using a container orchestration tool such as [Docker Swarm](https://docs.docker.com/engine/swarm/) or [Kubernetes](https://kubernetes.io/).   You can easily create a single node swarm with: 
-```
-docker swarm init
-```
-
-## Docker Compose
-1. Navigate to the cluster example directory:
+Before beginning make sure to navigate to the cluster example directory:
 ```
 cd examples/cluster
 ```
 
-2. Launch Zookeeper "ensemble" (3):
+## Docker Compose
+**Note**: This example uses a single node with docker-compose.   For true fault-tolerance and scalability you'll need to deploy the containers across multiple nodes using a container orchestration tool such as [Docker Swarm](https://docs.docker.com/engine/swarm/) or [Kubernetes](https://kubernetes.io/).   
+
+1. Launch Zookeeper "ensemble" (3):
 ```
 docker-compose -f zookeeper.yml up
 ```
 Wait for them to come up!
 
-3. Launch Kafka nodes (3):
+2. Launch Kafka nodes (3):
 ```
 docker-compose -f kafka.yml up
 ```
 Wait for them to come up!
 
-4. Launch alarm/support nodes:
+3. Launch alarm/support nodes:
 ```
 docker-compose -f alarm.yml up
 ```
 Wait for them to come up!
 
-5. Launch connect nodes (3):
+4. Launch connect nodes (3):
 ```
 docker-compose -f connect.yml up
 ```
 Wait for them to come up!
 
-6. Check connect status:
+## Docker Swarm
+**Note**: You can easily create a single node swarm with: 
+```
+docker swarm init
+```
+
+1. Launch Zookeeper "ensemble" (3):
+```
+docker stack deploy -c zookeeper.yml alarms
+```
+Wait for them to come up!
+
+2. Launch Kafka nodes (3):
+```
+docker stack deploy -c kafka.yml alarms
+```
+Wait for them to come up!
+
+3. Launch alarm/support nodes:
+```
+docker stack deploy -c alarm.yml alarms
+```
+Wait for them to come up!
+
+4. Launch connect nodes (3):
+```
+docker stack deploy -c connect.yml alarms
+```
+Wait for them to come up!
+
+## Check connect status:
 ```
 docker exec -it connect-1 bash
 /scripts/show-status.sh

@@ -74,7 +74,7 @@ Wait for them to come up!
 ```
 docker container ls
 ```
-Further, the _docker service ls_ command shows different names, which aren't container names.  Despite _docker-compose exec_ docs saying it works with service names, it really only works with container names.
+Further, the _docker service ls_ command shows different names, which aren't container names.  Despite _docker-compose exec_ [docs](https://docs.docker.com/compose/reference/exec/) saying it works with service names, it really only works with container names.
 
 ```
 docker exec -it connect-1 bash

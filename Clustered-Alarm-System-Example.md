@@ -8,6 +8,9 @@ cd examples/cluster
    - [Compose](https://github.com/JeffersonLab/epics2kafka/wiki/Clustered-Alarm-System-Example#docker-compose)
    - [Swarm](https://github.com/JeffersonLab/epics2kafka/wiki/Clustered-Alarm-System-Example#docker-swarm)
 
+
+Finally, [check connect status](https://github.com/JeffersonLab/epics2kafka/wiki/Clustered-Alarm-System-Example#check-connect-status)
+
 ## Docker Compose
 **Note**: This example uses a single node with docker-compose.   For true fault-tolerance and scalability you'll need to deploy the containers across multiple nodes using a container orchestration tool such as [Docker Swarm](https://docs.docker.com/engine/swarm/) or [Kubernetes](https://kubernetes.io/).   
 

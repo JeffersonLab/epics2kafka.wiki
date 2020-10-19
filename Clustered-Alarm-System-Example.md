@@ -76,10 +76,12 @@ docker container ls
 ```
 Further, the _docker service ls_ command shows different names, which aren't container names.  Despite _docker-compose exec_ [docs](https://docs.docker.com/compose/reference/exec/) saying it works with service names, it really only works with container names.
 
+### Show Status
 ```
 docker exec -it connect-1 bash
 /scripts/show-status.sh
 ```
+### Test Fail-over
 **Note**: There are other scripts in the _/scripts_ directory that you may want to experiment with.  You may want to experiment with fail-over as well; for example:
 ```
 docker stop connect-3

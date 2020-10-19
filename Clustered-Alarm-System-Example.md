@@ -5,8 +5,8 @@ Before beginning make sure to navigate to the cluster example directory:
 cd examples/cluster
 ```
 
-   - [Compose](https://github.com/JeffersonLab/epics2kafka/wiki/Clustered-Alarm-System-Example#docker-compose) --or--
-   - [Swarm](https://github.com/JeffersonLab/epics2kafka/wiki/Clustered-Alarm-System-Example#docker-swarm) (probably best to skip since it is [end-of-life](https://www.mirantis.com/blog/mirantis-acquires-docker-enterprise-platform-business/))
+   - [Compose](https://github.com/JeffersonLab/epics2kafka/wiki/Clustered-Alarm-System-Example#docker-compose) (preferred)
+   - [Swarm](https://github.com/JeffersonLab/epics2kafka/wiki/Clustered-Alarm-System-Example#docker-swarm)
 
 
 Finally, [check connect status](https://github.com/JeffersonLab/epics2kafka/wiki/Clustered-Alarm-System-Example#check-connect-status)

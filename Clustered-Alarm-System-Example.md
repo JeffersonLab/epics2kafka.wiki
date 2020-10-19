@@ -43,7 +43,7 @@ Wait for them to come up!
 ```
 docker swarm init
 ```
-**Note**: The same compose files (v3.2+) used above are used by the Docker Engine in Swarm mode.  However, the ability to scale on demand requires more work to setup as you would need to run each piece as a single scalable service.  For example, instead of having three separate fixed Kafka services defined, you would need to define a single dynamic Kafka service that could be scaled as described [here](https://github.com/wurstmeister/kafka-docker#docker-swarm-mode).
+**Note**: The same compose files (v3.2+) used above are used by the Docker Engine in Swarm mode.  However, the ability to scale on demand requires more work to setup as you would need to run each piece as a single scalable service.  For example, instead of having three separate fixed Kafka services defined, you would need to define a single dynamic Kafka service that could be scaled similar to what is described [here](https://github.com/wurstmeister/kafka-docker#docker-swarm-mode).
 
 1. Launch Zookeeper "ensemble" (3):
 ```

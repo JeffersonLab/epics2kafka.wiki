@@ -21,7 +21,7 @@ The format of messages from _epics2kafka_ and the _kafka-alarm-system_ are very 
    1. Confluent ksqldb (built on Streams)
    1. Any other stream processing server (Apache confusingly has at least 8: [Flink](https://flink.apache.org/), [Spark](https://spark.apache.org/), [Storm](https://storm.apache.org/), [Flume](https://flume.apache.org/), [Heron](https://incubator.apache.org/clutch/heron.html), [Samza](http://samza.apache.org/), [Apex](https://apex.apache.org/), and [NiFi](https://nifi.apache.org/))
 
-We use Connect converters in the [configuration](https://github.com/JeffersonLab/epics2kafka/blob/master/examples/connect-config/distributed-alarms/ca-source.json) to ensure the messages are serialized with AVRO as the kafka-alarm-system requires.  We use a custom Transform to convert epics2kafka messages into kafka-alarm-system structure (and also provide hints to the AVRO converter about the priority enum).
+We use Connect converters in the [configuration](https://github.com/JeffersonLab/epics2kafka/blob/master/examples/connect-config/distributed-alarms/ca-source.json) to ensure the messages are serialized with AVRO as the kafka-alarm-system requires.  We use a custom Transform to convert epics2kafka messages into kafka-alarm-system structure (and also provide hints to the AVRO converter about enums and unions as those are not directly supported by Kafka Connect Schema).
 
 **Note**: The _alarmTest_ gradle task pulls in [kafka-transform-epics](https://github.com/JeffersonLab/kafka-transform-epics), a custom transform jar.
 

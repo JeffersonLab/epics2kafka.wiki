@@ -1,8 +1,8 @@
-- [Schema](https://github.com/JeffersonLab/epics2kafka#schema)   
-- [Timestamp](https://github.com/JeffersonLab/epics2kafka#timestamp)  
-- [Tests](https://github.com/JeffersonLab/epics2kafka#tests)
-- [Logging](https://github.com/JeffersonLab/epics2kafka#logging)  
-- [Docker](https://github.com/JeffersonLab/epics2kafka#docker)  
+- [Schema](https://github.com/JeffersonLab/epics2kafka/wiki/Developer-Notes#schema)   
+- [Timestamp](https://github.com/JeffersonLab/epics2kafka/wiki/Developer-Notes#timestamp)  
+- [Tests](https://github.com/JeffersonLab/epics2kafka/wiki/Developer-Notes#tests)
+- [Logging](https://github.com/JeffersonLab/epics2kafka/wiki/Developer-Notes#logging)  
+- [Docker](https://github.com/JeffersonLab/epics2kafka/wiki/Developer-Notes#docker)  
 
 ## Schema
 Internally the connector transforms the EPICS CA time Database Record (DBR_TIME) event data into Kafka Connect [Schema](https://kafka.apache.org/26/javadoc/org/apache/kafka/connect/data/Schema.html) structures of the form:

@@ -1,9 +1,11 @@
+---
 - [Schema](https://github.com/JeffersonLab/epics2kafka/wiki/Developer-Notes#schema)   
 - [Timestamp](https://github.com/JeffersonLab/epics2kafka/wiki/Developer-Notes#timestamp)  
 - [Tests](https://github.com/JeffersonLab/epics2kafka/wiki/Developer-Notes#tests)
 - [Logging](https://github.com/JeffersonLab/epics2kafka/wiki/Developer-Notes#logging)  
 - [Docker](https://github.com/JeffersonLab/epics2kafka/wiki/Developer-Notes#docker)  
-
+   - [Container Base: Confluent vs Debezium](https://github.com/JeffersonLab/epics2kafka/wiki/Developer-Notes#container-base-confluent-vs-debezium)
+----
 ## Schema
 Internally the connector transforms the EPICS CA time Database Record (DBR_TIME) event data into Kafka Connect [Schema](https://kafka.apache.org/26/javadoc/org/apache/kafka/connect/data/Schema.html) structures of the form:
 ```
@@ -51,3 +53,16 @@ docker pull slominskir/epics2kafka
 docker image tag slominskir/epics2kafka epics2kafka
 ```
 Image hosted on [DockerHub](https://hub.docker.com/r/slominskir/epics2kafka)
+
+### Container Base: Confluent vs Debezium 
+It is usually a good idea to try base your own container off of an existing container and the top two that I could find that integrate nicely with a Kafka environment and include the Confluent Schema Registry are containers from [Confluent](https://www.confluent.io/) and [Debezium](https://debezium.io/).  
+
+The Confluent container seems like the obvious choice given we're using the Confluent Schema registry, but it suffers many issues if you're developing in an Open Source capacity (I assume if you pay for the enterprise license you're hand is held).   The Confluent container licensing terms are hard to navigate, the documentation for using the container is difficult to find and limited, and the container is organized and contains a very Confluent specific layout and set of packages (differs from bundle you get if you simply Download Kafka from Apache.org, plus large number of extras included whether you want them or not bloating container size and start-up time). 
+
+The Debezium container is much easier to use, light weight, and well documented.  The biggest drawback is it doesn't track bleeding edge changes to the Schema Registry so if you encounter an issue that is fixed in latest, like this [one](https://github.com/JeffersonLab/epics2kafka-alarms/issues/1#issuecomment-779365478), you have a complication. 
+
+**Comparison Table**
+| Factor | Confluent | Debezium |
+|--------|-----------|----------|
+| *Docs* | The [README](https://hub.docker.com/r/confluentinc/cp-kafka-connect-base) doesn't say much, and instructions are not linked and buried on the Confluent site, and some [required environment variables](https://stackoverflow.com/a/62530484/562644) are not overtly documented | The [README](https://hub.docker.com/r/debezium/connect-base) provides enough info to configure and run the container |
+| *License* | | | 

@@ -4,7 +4,7 @@ Using Docker containers for integration testing is great, but there are two logi
 
 This has been discussed before [here](https://medium.com/codex/python-integration-tests-docker-compose-vs-testcontainers-94986d7547ce).
 
-You can also use both together.  The `testcontainers` library has limited support for launching from a compose file.   Similarly, if you manually launch via `docker compose` nothing is stopping you from using the `docker-java` library to then control the containers from within your tests.
+You can also use both together.  The `testcontainers` library has limited support for launching from a compose file.   Similarly, if you manually launch via `docker compose` you could then use the `docker-java` library to control the containers from within your tests.
 
 When troubleshooting tests, I've found the `docker compose` route to be nicer because you can launch the containers you need and leave them running while you run your tests over and over.  With the `testcontainers` approach you're constantly stopping and starting containers each time you run tests, which is slow.
 

@@ -1,4 +1,4 @@
-Extend the [Kafka Alarm System](https://github.com/JeffersonLab/kafka-alarm-system) with EPICS alarms in a cluster of 12 containers.
+Extend [JAWS](https://github.com/JeffersonLab/jaws) with EPICS alarms in a cluster of 12 containers.
 
 Before beginning make sure to navigate to the cluster example directory:
 ```

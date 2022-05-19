@@ -1,6 +1,6 @@
 Extend [JAWS](https://github.com/JeffersonLab/jaws) with EPICS alarms.
 
-See: [jaws-epics2kafka](https://github.com/JeffersonLab/jaws-epics2kafka).
+See: [jaws-epics2kafka](https://github.com/JeffersonLab/jaws-epics2kafka)
 
 ## Message Formatting
 The format of messages from _epics2kafka_ and the _JAWS_ are very different.  To reconcile the differences Kafka provides several strategies:

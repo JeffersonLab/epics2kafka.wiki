@@ -23,7 +23,7 @@ Internally the connector transforms the EPICS CA time Database Record (DBR_TIME)
 ```
 [Source](https://github.com/JeffersonLab/epics2kafka/blob/577aa8980fcbdfff91dc4fa563c1197f95b1f4e4/src/main/java/org/jlab/kafka/connect/CASourceTask.java#L53-L64)
 
-**Note**: Only one of the values arrays will be non-null, but union types are expressed with optional (nullable) fields in Kafka Connect Schema language.
+**Note**: Only zero or one of the values arrays will be non-null, but union types are expressed with optional (nullable) fields in Kafka Connect Schema language.
 
 **Note**: Channel Access supports various extended DBR types,  but DBR_TIME types are the only ones that provide a [timestamp](https://github.com/JeffersonLab/epics2kafka/wiki/Developer-Notes#timestamp), which is often useful for monitoring.  As a consequence alarm status and severity are always included as DBR_TIME types always include them.   If not needed they can be ignored, or a Kafka Connect Transform can be used to drop the fields.   Other extended types such as DBR_CTRL and DBR_GR are not supported by this Connector, as it rarely makes sense for these complex structures to be monitored as a whole.  However, individual fields can be explicitly monitored by overriding the default field of .VAL.  For example the fields for precision, units, or limits can be monitored individually using pv suffixes such as .PREC, .UNITS, .HOPR, .LOPR.
 

@@ -10,8 +10,9 @@
 Internally the connector transforms the EPICS CA time Database Record (DBR_TIME) event data into Kafka Connect [Schema](https://kafka.apache.org/26/javadoc/org/apache/kafka/connect/data/Schema.html) structures of the form:
 ```
 {
-  "status":int8,
-  "severity":int8,
+  "error":string optional
+  "status":int8 optional,
+  "severity":int8 optional,
   "doubleValues":float64[] optional,
   "floatValues":float32[] optional,
   "stringValues":string[] optional,

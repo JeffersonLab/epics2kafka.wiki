@@ -59,6 +59,9 @@ docker image tag slominskir/epics2kafka epics2kafka
 Image hosted on [DockerHub](https://hub.docker.com/r/slominskir/epics2kafka)
 
 ### Container Base: Confluent vs Debezium 
+
+    NOTE: This comparison is out-of-date (old versions are compared).   
+
 It is usually a good idea to base your own container off of an existing container and the top two that I could find that integrate nicely with a Kafka environment and include the Confluent Schema Registry are containers from [Confluent](https://www.confluent.io/) and [Debezium](https://debezium.io/).  
 
 The Confluent container seems like the obvious choice given we're using the Confluent Schema registry, but it suffers many issues.   The Confluent container licensing terms are hard to navigate, the documentation for using the container is difficult to find and limited, and the container is organized and contains a very Confluent specific layout and set of packages (differs from bundle you get if you simply Download Kafka from Apache.org, plus large number of extras included whether you want them or not bloating container size and start-up time). 

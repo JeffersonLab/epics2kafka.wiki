@@ -1,9 +1,9 @@
-Extend the [Kafka Alarm System](https://github.com/JeffersonLab/kafka-alarm-system) with EPICS alarms.
+Extend [JAWS](https://github.com/JeffersonLab/jaws) with EPICS alarms.
 
-See: [epics2kafka-alarms](https://github.com/JeffersonLab/epics2kafka-alarms).
+See: [jaws-epics2kafka](https://github.com/JeffersonLab/jaws-epics2kafka).
 
 ## Message Formatting
-The format of messages from _epics2kafka_ and the _kafka-alarm-system_ are very different.  To reconcile the differences Kafka provides several strategies:
+The format of messages from _epics2kafka_ and the _JAWS_ are very different.  To reconcile the differences Kafka provides several strategies:
    1. Connect converters - only converts between message packaging (serialization) such as AVRO, ProtocolBuffers, or JSON - does not modify fields
    1. Connect [Single Message Transforms](https://www.confluent.io/blog/kafka-connect-single-message-transformation-tutorial-with-examples/) - can modify structure: fields, headers, and metadata, but cannot split stream into multiple topics or aggregate multiple messages and are not intended for heavy processing or external API calls.
    1. Kafka [Streams](https://kafka.apache.org/documentation/streams/)

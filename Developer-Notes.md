@@ -20,7 +20,7 @@ Internally the connector transforms the EPICS CA time Database Record (DBR_TIME)
   "byteValues":int8[] optional
 }
 ```
-[Source](https://github.com/JeffersonLab/epics2kafka/blob/51c0c20c1c4922a89bb686b47ea475998a86ae4b/src/main/java/org/jlab/kafka/connect/CASourceTask.java#L45-L57)
+[Source](https://github.com/JeffersonLab/epics2kafka/blob/577aa8980fcbdfff91dc4fa563c1197f95b1f4e4/src/main/java/org/jlab/kafka/connect/CASourceTask.java#L53-L64)
 
 **Note**: Only one of the values arrays will be non-null, but union types are expressed with optional (nullable) fields in Kafka Connect Schema language.
 

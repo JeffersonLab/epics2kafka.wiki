@@ -4,6 +4,7 @@
 - [Tests](https://github.com/JeffersonLab/epics2kafka/wiki/Developer-Notes#tests)
 - [Logging](https://github.com/JeffersonLab/epics2kafka/wiki/Developer-Notes#logging)  
 - [Docker](https://github.com/JeffersonLab/epics2kafka/wiki/Developer-Notes#docker)  
+   - [Development UDP port Hang Ups](https://github.com/JeffersonLab/epics2kafka/wiki/Developer-Notes#development-udp-port-hang-ups)
    - [Container Base: Confluent vs Debezium](https://github.com/JeffersonLab/epics2kafka/wiki/Developer-Notes#container-base-confluent-vs-debezium)
 ----
 ## Schema

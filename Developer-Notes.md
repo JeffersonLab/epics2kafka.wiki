@@ -53,10 +53,24 @@ Kafka uses the [SLF4J](http://www.slf4j.org/) logger with [Log4J](https://loggin
 
 ## Docker
 ```
-docker pull slominskir/epics2kafka
-docker image tag slominskir/epics2kafka epics2kafka
+docker pull jeffersonlab/epics2kafka
+docker image tag jeffersonlab/epics2kafka epics2kafka
 ```
-Image hosted on [DockerHub](https://hub.docker.com/r/slominskir/epics2kafka)
+Image hosted on [DockerHub](https://hub.docker.com/r/jeffersonlab/epics2kafka)
+
+### Development UDP port hang-ups
+During development sometimes a Java process will hang onto the EPICS UDP port 5056.  You then won't be able to start up the docker compose environment because you'll see the error:
+
+```
+Error response from daemon: Ports are not available: exposing port UDP 0.0.0.0:5065 -> 0.0.0.0:0: listen udp 0.0.0.0:5065: bind: Only one usage of each socket address (protocol/network address/port) is normally permitted.
+```
+
+To fix this you'll need to find this rogue process holding onto the UDP bind.  On Windows execute:
+```
+netstat -ano -p udp | find 5065
+```
+
+Take the PID reported there and use Task Manager to kill the process.
 
 ### Container Base: Confluent vs Debezium 
 
